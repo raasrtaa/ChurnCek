@@ -3,7 +3,7 @@
 Web untuk memperkirakan risiko pelanggan telekomunikasi berhenti
 berlangganan, beserta simulasi langkah retensinya.
 
-**Demo:** https://USERNAME.github.io/NAMA-REPO/
+**Demo:** https://raasrtaa.github.io/ChurnCek/
 
 ## Dataset
 [Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn),
