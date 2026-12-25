@@ -19,7 +19,11 @@ def node(t,i):
     if t.children_left[i]<0:
         v=t.value[i][0]; return round(float(v[1]/v.sum()),3)
     return [int(t.feature[i]),round(float(t.threshold[i]),3),node(t,t.children_left[i]),node(t,t.children_right[i])]
-json.dump({'f':list(X.columns),'t':[node(e.tree_,0) for e in m.estimators_],'m':met,'d':ket},open('model.json','w'),separators=(',',':'))
+raw=pd.read_csv('WA_Fn-UseC_-Telco-Customer-Churn.csv'); raw['TotalCharges']=pd.to_numeric(raw.TotalCharges,errors='coerce'); raw['c']=(raw.Churn=='Yes').astype(int)
+rate=lambda col:{str(k):round(float(v)*100,1) for k,v in raw.groupby(col).c.mean().items()}
+raw['tg']=pd.cut(raw.tenure,[-1,12,24,48,72],labels=['0-12 bln','13-24 bln','25-48 bln','49-72 bln'])
+ins={'n':len(raw),'churn':round(raw.c.mean()*100,1),'tenure':round(raw.tenure.mean(),1),'bill':round(raw.MonthlyCharges.mean(),2),'contract':rate('Contract'),'internet':rate('InternetService'),'tg':rate('tg')}
+json.dump({'f':list(X.columns),'t':[node(e.tree_,0) for e in m.estimators_],'m':met,'d':ket,'i':ins},open('model.json','w'),separators=(',',':'))
 # Masukkan model ke template untuk membuat index.html
 html = open('template.html', encoding='utf-8').read()
 open('index.html', 'w', encoding='utf-8').write(html.replace('__M__', open('model.json').read()))

@@ -1,66 +1,87 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prediksi Churn Pelanggan</title>
-<meta name="claude:search" content="Web prediksi churn pelanggan telekomunikasi memakai model Random Forest. Isi profil pelanggan lalu lihat peluang churn dan saran retensi. Tampilan merah putih dengan font Poppins.">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<title>ChurnCek | Prediksi Churn Pelanggan</title>
+<meta name="claude:search" content="Dashboard prediksi churn pelanggan telekomunikasi. Isi profil dan tagihan dalam Rupiah, lihat skor risiko dan saran retensi. Tema merah putih bergaya studio desain dengan font Montserrat.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c1424;--mute:#6d6675;--line:#eadfe2;--red:#ed0226;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font:14px/1.6 Poppins,system-ui,sans-serif;min-height:100vh}
-.wave{position:fixed;left:0;width:100%;height:150px;z-index:-1;pointer-events:none}.wave.b{bottom:0;transform:rotate(180deg)}.wave.t{top:0}
-.w{max-width:1120px;margin:auto;padding:0 24px}
-header .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:36px}
-.logo{color:var(--red);font-weight:700;font-size:26px}
-nav{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
-nav button{border:0;background:none;color:var(--ink);font:600 14px Poppins,sans-serif;cursor:pointer;padding:8px 18px;border-radius:99px}nav button[aria-selected=true]{background:var(--red);color:#fff}
-h1{font-size:28px;line-height:1.3;margin:32px 0 20px}
-.g{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start}
-.panel,.form fieldset{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #9b001a0d}
-.form{display:grid;gap:16px}fieldset{margin:0;padding:8px 20px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;min-width:0}
-legend{float:left;grid-column:1/-1;width:100%;font-weight:700;font-size:16px;padding:10px 0 0}
+:root{--ink:#17121c;--mute:#6b6572;--line:#efe3e5;--red:#d9111d;--pink:#fdeced;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#fff;color:var(--ink);font:14px/1.6 Montserrat,system-ui,sans-serif}
+.w{max-width:1160px;margin:auto;padding:0 24px}a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:#ffffffeb;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--red);display:grid;place-items:center}
+nav{display:flex;gap:28px}nav a{text-decoration:none;font-weight:600;font-size:13px}nav a:hover{color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:11px 20px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 6px 16px #d9111d40}
+.btn.o{background:#fff;color:var(--ink);box-shadow:0 2px 10px #0000001a}
+.hero{position:relative;overflow:hidden;padding:56px 0 90px}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.eyebrow{color:var(--red);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;font-weight:800;margin:10px 0 16px}h1 b{color:var(--red)}
+.hero p{color:var(--mute);max-width:430px}.hero .b{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.mock{background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 60px #d9111d26;border:1px solid var(--line);max-width:430px;justify-self:end;width:100%}
+.mock .r{display:flex;align-items:center;gap:20px}.mock svg{flex:none}
+.stats{margin-top:-52px;position:relative}.stats .w>div{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px #00000012;padding:22px 8px}
+.st{text-align:center;padding:0 10px;border-right:1px solid var(--line)}.st:last-child{border:0}.st b{display:block;font-size:26px;font-weight:800;line-height:1.2}.st span{color:var(--mute);font-size:12px}
+section{padding:56px 0 0}h2{font-size:28px;font-weight:800;margin:6px 0 24px;line-height:1.25}
+.g{display:grid;grid-template-columns:1.9fr 1fr;gap:24px;align-items:start}
+.form{display:grid;gap:16px}fieldset{margin:0;padding:6px 20px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0000000a}
+legend{float:left;width:100%;grid-column:1/-1;font-weight:700;font-size:15px;padding:14px 0 2px}
 label{font-weight:600;font-size:12px;color:var(--mute);display:block}
-select,input{width:100%;margin-top:4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 14px Poppins,sans-serif}
-:disabled{background:#f3f1f2;color:#999}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.card{position:sticky;top:16px;border-radius:22px;padding:26px;color:#fff;background:linear-gradient(145deg,#b80024,#ff0033 60%,#ff4a70);box-shadow:0 16px 32px #ed022633}
-.card.ok{background:linear-gradient(145deg,#013580,#2a6fd0);box-shadow:0 16px 32px #01358033}
-.big{font-size:60px;font-weight:700;line-height:1.1}.bar{height:8px;background:#ffffff44;border-radius:9px}.bar i{display:block;height:100%;background:#fff;border-radius:9px}
-.tip{background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;margin-top:8px}.tip small{display:block;color:var(--mute)}
-.panel{padding:12px 20px;overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:14px 10px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}tr:last-child td{color:var(--red);font-weight:700;border:0}
-main{padding-bottom:140px}
-@media(max-width:800px){.g{grid-template-columns:1fr}.card{position:static}}
+select,input{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:500 13px Montserrat,sans-serif}
+:disabled{background:#f6f3f4;color:#a39da8}:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+small.n{color:var(--mute);font-size:11px;display:block;margin-top:2px}
+.res{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 16px 40px #d9111d1f;text-align:center}
+.res h3{margin:12px 0 2px;font-size:20px}.res.hi h3{color:var(--red)}.res.ok h3{color:#0c7a43}
+.ring{position:relative;width:170px;margin:auto}.ring text{font:800 34px Montserrat,sans-serif;fill:var(--ink)}
+.tips{text-align:left;margin-top:16px}.tips b{font-size:13px}.tip{background:var(--pink);border-radius:10px;padding:10px 14px;margin-top:8px}.tip small{display:block;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #0000000a}.card h3{margin:0 0 14px;font-size:15px}
+.bar{margin:10px 0}.bar div{display:flex;justify-content:space-between;font-size:12px;font-weight:600}.bar i{display:block;height:8px;background:var(--pink);border-radius:9px;margin-top:4px}.bar i s{display:block;height:100%;background:var(--red);border-radius:9px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--mute);font-size:12px}footer a{color:var(--red)}
+@media(max-width:860px){nav{display:none}.hero .w,.g,.cards{grid-template-columns:1fr}.res{position:static}.mock{justify-self:stretch}.stats .w>div{grid-template-columns:1fr 1fr;row-gap:16px}.st:nth-child(2){border:0}}
 </style></head><body>
-<svg class="wave t" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff2a3d" opacity=".75" d="M0 0H330C200 8 110 25 0 85Z"/><path fill="#ff2a3d" opacity=".2" d="M0 0H650C430 0 250 120 0 120Z"/><path fill="#ff2a3d" opacity=".6" d="M1000 0V75C900 20 760 30 620 0Z"/><path fill="#ff2a3d" opacity=".18" d="M1000 0V135C820 40 600 70 420 0Z"/></svg><svg class="wave b" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff2a3d" opacity=".75" d="M0 0H330C200 8 110 25 0 85Z"/><path fill="#ff2a3d" opacity=".2" d="M0 0H650C430 0 250 120 0 120Z"/><path fill="#ff2a3d" opacity=".6" d="M1000 0V75C900 20 760 30 620 0Z"/><path fill="#ff2a3d" opacity=".18" d="M1000 0V135C820 40 600 70 420 0Z"/></svg>
-<header><div class="w"><span class="logo">ChurnCek</span><nav role="tablist"><button role="tab" aria-selected="true">Prediksi</button><button role="tab" aria-selected="false">Performa model</button></nav></div></header>
+<header><div class="w"><a class="logo" href="#"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l4-4 3 3 5-6"/></svg></i>ChurnCek</a>
+<nav><a href="#">Beranda</a><a href="#prediksi">Prediksi</a><a href="#wawasan">Wawasan</a></nav><a class="btn" href="#prediksi">Mulai Prediksi</a></div></header>
+<div class="hero"><svg class="bg" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9111d" opacity=".07" d="M0 330C250 250 420 420 700 330S1050 160 1200 220V500H0Z"/><path fill="#d9111d" opacity=".1" d="M300 500C500 380 760 470 1200 300V500Z"/><path fill="#d9111d" opacity=".06" d="M0 0H520C380 80 180 60 0 170Z"/></svg>
+<div class="w"><div><div class="eyebrow">Prediksi churn pelanggan</div><h1>Kenali Pelanggan yang Akan Pergi<b>.</b></h1><p>Masukkan profil dan tagihan pelanggan, dapatkan skor risiko berhenti berlangganan beserta langkah retensi yang paling berpengaruh.</p><div class="b"><a class="btn" href="#prediksi">Coba Sekarang</a><a class="btn o" href="#wawasan">Lihat Wawasan</a></div></div>
+<div class="mock" id="mock"></div></div></div>
+<div class="stats"><div class="w"><div id="kpi"></div></div></div>
 <main class="w">
-<section><h1>Apakah pelanggan ini akan berhenti berlangganan?</h1><div class="g"><div class="form" id="f"></div><div class="card" id="c" aria-live="polite"></div></div></section>
-<section hidden><h1>Performa pada 1.409 data testing</h1><div class="panel"><table id="t"></table></div><p id="d"></p></section>
+<section id="prediksi"><div class="eyebrow">Dashboard</div><h2>Prediksi Risiko Pelanggan</h2><div class="g"><div><div class="form" id="f"></div><small class="n">Nominal Rupiah dikonversi ke USD memakai kurs tetap Rp<span id="k"></span> per USD, karena model dilatih dari data berdolar.</small></div><div class="res" id="c" aria-live="polite"></div></div></section>
+<section id="wawasan"><div class="eyebrow">Wawasan data</div><h2>Siapa yang Paling Sering Churn?</h2><div class="cards" id="ins"></div></section>
 </main>
+<footer>Dataset: <a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn">Telco Customer Churn (Kaggle)</a></footer>
 <script>
-const M=__M__;
+const M=__M__,KURS=18400,I=M.i,$=i=>document.getElementById(i);
 const yn=[['No','Tidak'],['Yes','Ya']],nb=[['0','Tidak'],['1','Ya']],net=[...yn,['No internet service','Tanpa internet']];
-const F=[['tenure','Lama berlangganan (bulan)',2,0,72],['Contract','Kontrak',[['Month-to-month','Bulanan'],['One year','1 tahun'],['Two year','2 tahun']]],['MonthlyCharges','Tagihan bulanan (USD)',85,18,120],['TotalCharges','Total tagihan (USD)',170,0,9000],['InternetService','Internet',[['Fiber optic','Fiber optic'],['DSL','DSL'],['No','Tidak ada']]],['PaymentMethod','Pembayaran',['Electronic check','Mailed check','Bank transfer (automatic)','Credit card (automatic)'].map(x=>[x,x])],
+const R=x=>'Rp'+Math.round(x).toLocaleString('id-ID'),r1000=x=>Math.round(x/1000)*1000;
+const F=[['tenure','Lama berlangganan (bulan)',2,0,72],['Contract','Kontrak',[['Month-to-month','Bulanan'],['One year','1 tahun'],['Two year','2 tahun']]],['MonthlyCharges','Tagihan bulanan (Rp)',r1000(85*KURS),300000,2200000],['TotalCharges','Total tagihan (Rp)',r1000(170*KURS),0,170000000],['InternetService','Internet',[['Fiber optic','Fiber optic'],['DSL','DSL'],['No','Tidak ada']]],['PaymentMethod','Pembayaran',[['Electronic check','Cek elektronik'],['Mailed check','Cek via pos'],['Bank transfer (automatic)','Transfer bank otomatis'],['Credit card (automatic)','Kartu kredit otomatis']]],
 ...[['OnlineSecurity','Keamanan online'],['TechSupport','Dukungan teknis'],['OnlineBackup','Backup online'],['DeviceProtection','Proteksi perangkat'],['StreamingTV','Streaming TV'],['StreamingMovies','Streaming film']].map(a=>[...a,net]),
 ['PhoneService','Layanan telepon',[...yn].reverse()],['MultipleLines','Banyak saluran',[...yn,['No phone service','Tanpa telepon']]],['PaperlessBilling','Tagihan digital',[...yn].reverse()],['gender','Jenis kelamin',[['Female','Perempuan'],['Male','Laki-laki']]],['SeniorCitizen','Lansia',nb],['Partner','Punya pasangan',yn],['Dependents','Punya tanggungan',yn]];
-const $=i=>document.getElementById(i);
-const field=([k,l,o,a,b])=>`<label>${l}${Array.isArray(o)?`<select id="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`:`<input id="${k}" type="number" value="${o}" min="${a}" max="${b}" step="any">`}</label>`;
+const field=([k,l,o,a,b])=>`<label>${l}${Array.isArray(o)?`<select id="${k}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`:`<input id="${k}" type="number" value="${o}" min="${a}" max="${b}" step="${k==='tenure'?1:1000}">`}</label>`;
 $('f').innerHTML=[['Langganan & pembayaran',['tenure','Contract','MonthlyCharges','TotalCharges','PaymentMethod','PaperlessBilling']],['Layanan',['InternetService','OnlineSecurity','TechSupport','OnlineBackup','DeviceProtection','StreamingTV','StreamingMovies','PhoneService','MultipleLines']],['Profil pelanggan',['gender','SeniorCitizen','Partner','Dependents']]].map(([t,ks])=>`<fieldset><legend>${t}</legend>${ks.map(k=>field(F.find(x=>x[0]===k))).join('')}</fieldset>`).join('');
+$('k').textContent=KURS.toLocaleString('id-ID');
 const walk=(n,x)=>Array.isArray(n)?walk(Math.fround(x[n[0]])<=n[1]?n[2]:n[3],x):n;
 const prob=x=>M.t.reduce((s,t)=>s+walk(t,x),0)/M.t.length;
 function vec(v){return M.f.map(n=>{if(n in v){const s=v[n];return s==='Yes'||s==='Male'?1:s==='No'||s==='Female'?0:+s}const i=n.indexOf('_');return v[n.slice(0,i)]===n.slice(i+1)?1:0})}
+const ring=(q,s)=>{const C=2*Math.PI*54;return `<svg viewBox="0 0 140 140" width="${s}" role="img" aria-label="Skor risiko ${Math.round(q*100)} persen"><circle cx="70" cy="70" r="54" fill="none" stroke="#fdeced" stroke-width="14"/><circle cx="70" cy="70" r="54" fill="none" stroke="${q>=.5?'#d9111d':'#0c7a43'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-q)}" transform="rotate(-90 70 70)"/><text x="70" y="80" text-anchor="middle">${Math.round(q*100)}%</text></svg>`};
 function run(e){
 const id=e&&e.target.id,net=$('InternetService').value==='No',tel=$('PhoneService').value==='No';
 F.filter(x=>x[2].length===3&&x[2][2][0]==='No internet service').forEach(([k])=>{const s=$(k);s.disabled=net;if(net)s.value='No internet service';else if(s.value==='No internet service')s.value='No'});
 const ml=$('MultipleLines');ml.disabled=tel;if(tel)ml.value='No phone service';else if(ml.value==='No phone service')ml.value='No';
-if(id==='tenure'||id==='MonthlyCharges')$('TotalCharges').value=Math.round($('tenure').value*$('MonthlyCharges').value*100)/100;
-const bad=F.find(([k,,o,a,b])=>!Array.isArray(o)&&($(k).value===''||+$(k).value<a||+$(k).value>b));
-const c=$('c');if(bad){c.className='card';c.textContent=`Isi "${bad[1]}" antara ${bad[3]} dan ${bad[4]}.`;return}
-const v={};F.forEach(([k])=>v[k]=$(k).value);const q=prob(vec(v)),hi=q>=.5;
+if(id==='tenure'||id==='MonthlyCharges')$('TotalCharges').value=r1000($('tenure').value*$('MonthlyCharges').value);
+const c=$('c'),bad=F.find(([k,,o,a,b])=>!Array.isArray(o)&&($(k).value===''||+$(k).value<a||+$(k).value>b));
+if(bad){c.className='res';c.textContent=`Isi "${bad[1]}" antara ${bad[3].toLocaleString('id-ID')} dan ${bad[4].toLocaleString('id-ID')}.`;return}
+const v={};F.forEach(([k])=>v[k]=$(k).value);v.MonthlyCharges/=KURS;v.TotalCharges/=KURS;
+const q=prob(vec(v)),hi=q>=.5;
 const tips=[['Contract','Month-to-month','One year','Tawarkan kontrak 1 tahun'],['Contract','Month-to-month','Two year','Tawarkan kontrak 2 tahun'],['TechSupport','No','Yes','Beri dukungan teknis'],['OnlineSecurity','No','Yes','Tambahkan keamanan online'],['OnlineBackup','No','Yes','Tambahkan backup online'],['DeviceProtection','No','Yes','Tambahkan proteksi perangkat'],['PaymentMethod','Electronic check','Credit card (automatic)','Alihkan ke pembayaran otomatis']]
 .filter(([k,a])=>v[k]===a).map(([k,a,b,t])=>[t,prob(vec({...v,[k]:b}))]).filter(x=>q-x[1]>=.02).sort((a,b)=>a[1]-b[1]).slice(0,3);
-c.className='card'+(hi?'':' ok');c.innerHTML=`<b>${hi?'Berisiko churn':'Cenderung bertahan'}</b><div class="big">${Math.round(q*100)}%</div><div class="bar"><i style="width:${q*100}%"></i></div><p>Skor risiko churn (ambang 50%).</p><b>Saran untuk pelanggan ini</b>`+(tips.length?tips.map(([t,n])=>`<div class="tip"><b>${t}</b><small>Skor turun dari ${Math.round(q*100)}% ke ${Math.round(n*100)}%</small></div>`).join(''):'<p>Belum ada perubahan layanan yang menurunkan skor secara berarti.</p>')}
+c.className='res '+(hi?'hi':'ok');c.innerHTML=`<div class="eyebrow">Skor risiko churn</div><div class="ring">${ring(q,170)}</div><h3>${hi?'Berisiko churn':'Cenderung bertahan'}</h3><div class="tips"><b>Saran untuk pelanggan ini</b>${tips.length?tips.map(([t,n])=>`<div class="tip"><b>${t}</b><small>Skor turun dari ${Math.round(q*100)}% ke ${Math.round(n*100)}%</small></div>`).join(''):'<p>Belum ada perubahan layanan yang menurunkan skor secara berarti.</p>'}</div>`}
 $('f').addEventListener('input',run);run();
-const pc=x=>(x*100).toFixed(1)+'%';
-$('t').innerHTML='<tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>'+[['KNN (K=7)',[.7509,.5317,.516,.5237]],['Random Forest dasar',[.7835,.6139,.4973,.5495]],['Random Forest seimbang (dipakai)',M.m]].map(([n,m])=>`<tr><td>${n}</td>${m.map(x=>`<td>${pc(x)}</td>`).join('')}</tr>`).join('');
-$('d').textContent=`Model yang dipakai: ${M.d}.`;
-const tb=document.querySelectorAll('[role=tab]'),sc=document.querySelectorAll('section');
-tb.forEach((b,i)=>b.onclick=()=>tb.forEach((o,j)=>{o.setAttribute('aria-selected',i===j);sc[j].hidden=i!==j}));
+$('mock').innerHTML=`<div class="r">${ring(.74,120)}<div><div class="eyebrow">Contoh hasil</div><b style="font-size:17px">Berisiko churn</b><br><small style="color:var(--mute)">Kontrak bulanan, tanpa dukungan teknis</small></div></div><div class="bar"><div><span>Kontrak bulanan</span><span>${I.contract['Month-to-month']}%</span></div><i><s style="width:${I.contract['Month-to-month']*2}%"></s></i></div><div class="bar"><div><span>Kontrak 2 tahun</span><span>${I.contract['Two year']}%</span></div><i><s style="width:${I.contract['Two year']*2}%"></s></i></div>`;
+$('kpi').innerHTML=[[I.n.toLocaleString('id-ID'),'Pelanggan dalam data'],[I.churn.toString().replace('.',',')+'%','Tingkat churn'],[I.tenure.toString().replace('.',',')+' bln','Rata-rata lama berlangganan'],[R(I.bill*KURS),'Rata-rata tagihan per bulan']].map(([a,b])=>`<div class="st"><b>${a}</b><span>${b}</span></div>`).join('');
+const L={'Month-to-month':'Bulanan','One year':'1 tahun','Two year':'2 tahun','Fiber optic':'Fiber optic','DSL':'DSL','No':'Tanpa internet'};
+const bars=o=>Object.entries(o).map(([k,x])=>`<div class="bar"><div><span>${L[k]||k}</span><span>${x.toString().replace('.',',')}%</span></div><i><s style="width:${Math.min(x*2,100)}%"></s></i></div>`).join('');
+$('ins').innerHTML=[['Churn menurut kontrak',I.contract],['Churn menurut internet',I.internet],['Churn menurut lama berlangganan',I.tg]].map(([t,o])=>`<div class="card"><h3>${t}</h3>${bars(o)}</div>`).join('');
 </script></body></html>
