@@ -3,6 +3,8 @@
 Web dashboard untuk memperkirakan risiko pelanggan telekomunikasi berhenti
 berlangganan, beserta simulasi langkah retensi yang paling menurunkan risikonya.
 
+![Tampilan ChurnCek](image.png)
+
 **Demo:** https://raasrtaa.github.io/ChurnCek/
 
 ## Dataset
